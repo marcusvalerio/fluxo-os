@@ -54,7 +54,7 @@ export default function Fluxo() {
 
   return <main>
     <header className="topbar">
-      <div className="brand">FLUXO</div>
+      <div className="brand">fluxo</div>
       <button className="theme" onClick={()=>setTheme(theme==='system'?'dark':theme==='dark'?'light':'system')} title="Alternar aparência">{theme==='system'?'Sistema':theme==='dark'?'Escuro':'Claro'}</button>
     </header>
 
