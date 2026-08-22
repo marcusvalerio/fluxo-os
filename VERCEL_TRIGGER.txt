@@ -1,0 +1,2 @@
+FLUXO OS — verificação de integração Vercel.
+Commit de teste para disparar um novo build sem alterar a aplicação.
