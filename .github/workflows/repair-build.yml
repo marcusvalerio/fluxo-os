@@ -1,0 +1,65 @@
+name: Corrigir build do FLUXO
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Corrigir JSX do progresso
+        shell: python
+        run: |
+          from pathlib import Path
+          path = Path('app/page.tsx')
+          text = path.read_text()
+          start = text.index('function ProgressPage(')
+          end = text.index('\nfunction SystemPage(', start)
+          replacement = '''function ProgressPage({store,execution,editGoal,newGoal}:any){
+  return <ListPage title="Progresso" eyebrow="04 / DIREÇÃO" add={newGoal}>
+    <div className="stats">
+      <Stat label="Execução" value={`${execution}%`}/>
+      <Stat label="Projetos" value={String(store.projects.length)}/>
+      <Stat label="Inbox" value={String(store.inbox.length)}/>
+    </div>
+    <div className="panel">
+      <div className="panel-title"><span>// METAS</span><span>PROGRESSO</span></div>
+      {store.goals.length > 0 ? (
+        store.goals.map((g:any) => (
+          <button className="goal" key={g.id} onClick={() => editGoal(g.id)}>
+            <div><span>{g.title}</span><b>{g.progress}%</b></div>
+            <div className="big-progress"><i style={{width: `${g.progress}%`}} /></div>
+          </button>
+        ))
+      ) : <Empty text="Metas sem burocracia. Comece por uma." />}
+    </div>
+  </ListPage>
+}'''
+          text = text[:start] + replacement + text[end:]
+          path.write_text(text)
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Validar build
+        run: npm run build
+
+      - name: Salvar correção
+        if: success()
+        run: |
+          git config user.name "FLUXO Build Bot"
+          git config user.email "actions@github.com"
+          git add app/page.tsx .github/workflows/repair-build.yml
+          if git diff --cached --quiet; then
+            echo "Nenhuma correção pendente."
+          else
+            git commit -m "fix: corrigir JSX da tela de progresso"
+            git push
+          fi
