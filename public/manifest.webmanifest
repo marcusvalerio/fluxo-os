@@ -1,0 +1,17 @@
+{
+  "name": "fluxo",
+  "short_name": "fluxo",
+  "description": "Seu espaço pessoal para organizar tarefas, projetos, agenda e progresso.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F0F4F8",
+  "theme_color": "#002147",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
