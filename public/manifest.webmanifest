@@ -4,11 +4,11 @@
   "description": "Seu espaço pessoal para organizar tarefas, projetos, agenda e progresso.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F0F4F8",
-  "theme_color": "#002147",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
