@@ -2,8 +2,19 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'FLUXO — seu espaço pessoal',
-  description: 'Um sistema pessoal para organizar tarefas, projetos, agenda, metas, hábitos, estudos e academia.',
+  title: 'fluxo',
+  description: 'Seu espaço pessoal para organizar tarefas, projetos, agenda e progresso.',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'fluxo',
+    statusBarStyle: 'black-translucent',
+  },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
